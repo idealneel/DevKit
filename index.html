@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevKit — Developer Toolbox</title>
+  <meta name="description" content="A collection of useful developer tools: JSON formatter, Base64, URL encoder, hash generator, color picker, and more.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧰</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>🧰 DevKit</h1>
+      <span class="badge">Developer Toolbox</span>
+    </header>
+
+    <!-- Tool Navigation -->
+    <nav class="tool-nav" id="tool-nav">
+      <button class="tool-tab active" data-tool="json">JSON</button>
+      <button class="tool-tab" data-tool="base64">Base64</button>
+      <button class="tool-tab" data-tool="url">URL Encode</button>
+      <button class="tool-tab" data-tool="hash">Hash</button>
+      <button class="tool-tab" data-tool="color">Color</button>
+      <button class="tool-tab" data-tool="regex">Regex</button>
+      <button class="tool-tab" data-tool="lorem">Lorem</button>
+      <button class="tool-tab" data-tool="counter">Counter</button>
+    </nav>
+
+    <!-- JSON Formatter -->
+    <div class="tool-panel active" id="tool-json">
+      <h2>JSON Formatter</h2>
+      <div class="tool-grid">
+        <div class="tool-col">
+          <label>Input</label>
+          <textarea id="json-input" placeholder='{"name":"John","age":30,"items":["a","b"]}' rows="12"></textarea>
+        </div>
+        <div class="tool-actions">
+          <button class="btn" onclick="formatJSON()">Format →</button>
+          <button class="btn btn-secondary" onclick="minifyJSON()">Minify →</button>
+        </div>
+        <div class="tool-col">
+          <label>Output</label>
+          <textarea id="json-output" rows="12" readonly></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Base64 -->
+    <div class="tool-panel" id="tool-base64">
+      <h2>Base64 Encoder / Decoder</h2>
+      <div class="tool-grid">
+        <div class="tool-col">
+          <label>Input</label>
+          <textarea id="b64-input" placeholder="Enter text to encode..." rows="8"></textarea>
+        </div>
+        <div class="tool-actions">
+          <button class="btn" onclick="encodeB64()">Encode →</button>
+          <button class="btn btn-secondary" onclick="decodeB64()">← Decode</button>
+        </div>
+        <div class="tool-col">
+          <label>Output</label>
+          <textarea id="b64-output" rows="8" readonly></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- URL Encoder -->
+    <div class="tool-panel" id="tool-url">
+      <h2>URL Encoder / Decoder</h2>
+      <div class="tool-grid">
+        <div class="tool-col">
+          <label>Input</label>
+          <textarea id="url-input" placeholder="https://example.com/path?key=value&foo=bar" rows="6"></textarea>
+        </div>
+        <div class="tool-actions">
+          <button class="btn" onclick="encodeURL()">Encode →</button>
+          <button class="btn btn-secondary" onclick="decodeURL()">← Decode</button>
+        </div>
+        <div class="tool-col">
+          <label>Output</label>
+          <textarea id="url-output" rows="6" readonly></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hash Generator -->
+    <div class="tool-panel" id="tool-hash">
+      <h2>Hash Generator</h2>
+      <div class="tool-col" style="max-width:600px">
+        <label>Input Text</label>
+        <textarea id="hash-input" placeholder="Enter text to hash..." rows="4" oninput="generateHashes()"></textarea>
+        <div class="hash-results" id="hash-results">
+          <div class="hash-item">
+            <span class="hash-label">MD5</span>
+            <code class="hash-value" id="hash-md5">—</code>
+          </div>
+          <div class="hash-item">
+            <span class="hash-label">SHA-1</span>
+            <code class="hash-value" id="hash-sha1">—</code>
+          </div>
+          <div class="hash-item">
+            <span class="hash-label">SHA-256</span>
+            <code class="hash-value" id="hash-sha256">—</code>
+          </div>
+          <div class="hash-item">
+            <span class="hash-label">SHA-512</span>
+            <code class="hash-value" id="hash-sha512">—</code>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Color Picker -->
+    <div class="tool-panel" id="tool-color">
+      <h2>Color Picker & Converter</h2>
+      <div class="color-tools">
+        <div class="color-preview" id="color-preview"></div>
+        <div class="color-inputs">
+          <div class="form-group">
+            <label>HEX</label>
+            <input type="text" id="color-hex" value="#6366f1" oninput="updateColorFromHex()">
+          </div>
+          <div class="form-group">
+            <label>RGB</label>
+            <input type="text" id="color-rgb" readonly>
+          </div>
+          <div class="form-group">
+            <label>HSL</label>
+            <input type="text" id="color-hsl" readonly>
+          </div>
+          <div class="form-group">
+            <label>Pick</label>
+            <input type="color" id="color-picker" value="#6366f1" oninput="updateColorFromPicker()">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Regex Tester -->
+    <div class="tool-panel" id="tool-regex">
+      <h2>Regex Tester</h2>
+      <div class="tool-col" style="max-width:700px">
+        <div class="form-row">
+          <div class="form-group flex-2">
+            <label>Pattern</label>
+            <input type="text" id="regex-pattern" placeholder="[a-z]+@[a-z]+\.[a-z]+" oninput="testRegex()">
+          </div>
+          <div class="form-group">
+            <label>Flags</label>
+            <input type="text" id="regex-flags" value="gi" oninput="testRegex()">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Test String</label>
+          <textarea id="regex-input" rows="4" placeholder="Enter text to test against..." oninput="testRegex()">test@example.com and hello@world.org</textarea>
+        </div>
+        <div class="form-group">
+          <label>Matches</label>
+          <div id="regex-output" class="regex-output">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lorem Generator -->
+    <div class="tool-panel" id="tool-lorem">
+      <h2>Lorem Ipsum Generator</h2>
+      <div class="tool-col" style="max-width:600px">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Paragraphs</label>
+            <input type="number" id="lorem-count" value="3" min="1" max="20">
+          </div>
+          <button class="btn" onclick="generateLorem()" style="align-self:flex-end">Generate</button>
+        </div>
+        <div class="form-group">
+          <label>Output</label>
+          <textarea id="lorem-output" rows="12" readonly></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Counter -->
+    <div class="tool-panel" id="tool-counter">
+      <h2>Word & Character Counter</h2>
+      <div class="tool-col" style="max-width:600px">
+        <div class="form-group">
+          <label>Input</label>
+          <textarea id="counter-input" rows="8" placeholder="Paste your text here..." oninput="countText()"></textarea>
+        </div>
+        <div class="counter-stats" id="counter-stats">
+          <div class="counter-item"><span class="counter-value" id="char-count">0</span><span class="counter-label">Characters</span></div>
+          <div class="counter-item"><span class="counter-value" id="word-count">0</span><span class="counter-label">Words</span></div>
+          <div class="counter-item"><span class="counter-value" id="line-count">0</span><span class="counter-label">Lines</span></div>
+          <div class="counter-item"><span class="counter-value" id="sentence-count">0</span><span class="counter-label">Sentences</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
